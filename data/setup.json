@@ -1,0 +1,16 @@
+{
+  "task": "Write a push notification for the Cadence music app",
+  "prompt_a": "Write a push notification about this: {input}",
+  "prompt_b": "You write push notifications for Cadence, a music streaming app.\nRules: a title of at most 40 characters and a body of at most 90 characters. Lead with the artist or the listener's benefit. At most one emoji. No clickbait, no ALL CAPS, no exclamation marks in the title.\nReply in exactly two lines: 'Title: ...' and 'Body: ...'.\n\nEvent: {input}",
+  "rubric": "1. Fits a phone lock screen (short title, short body).\n2. Specific: names the artist, playlist or benefit.\n3. Makes a music fan want to tap, without clickbait.\n4. Sounds like a friendly brand, not spam.",
+  "inputs": [
+    "Taylor Swift released a new album, 'The Quiet Hours', today",
+    "The listener's personalised 2026 Wrapped is ready",
+    "A new episode of the podcast 'Song Exploder' the listener follows is out",
+    "The listener's premium trial ends in 3 days",
+    "An artist the listener streams a lot, Arijit Singh, announced a concert in their city",
+    "New weekly 'Fresh Finds' playlist updated with 30 songs based on their taste",
+    "The listener hasn't opened the app in 3 weeks",
+    "Offline downloads will expire unless the listener goes online in 2 days"
+  ]
+}

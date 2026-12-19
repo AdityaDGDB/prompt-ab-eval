@@ -1,0 +1,93 @@
+{
+  "setup": {
+    "task": "Write a push notification for the Cadence music app",
+    "prompt_a": "Write a push notification about this: {input}",
+    "prompt_b": "You write push notifications for Cadence, a music streaming app.\nRules: a title of at most 40 characters and a body of at most 90 characters. Lead with the artist or the listener's benefit. At most one emoji. No clickbait, no ALL CAPS, no exclamation marks in the title.\nReply in exactly two lines: 'Title: ...' and 'Body: ...'.\n\nEvent: {input}",
+    "rubric": "1. Fits a phone lock screen (short title, short body).\n2. Specific: names the artist, playlist or benefit.\n3. Makes a music fan want to tap, without clickbait.\n4. Sounds like a friendly brand, not spam.",
+    "inputs": [
+      "Taylor Swift released a new album, 'The Quiet Hours', today",
+      "The listener's personalised 2026 Wrapped is ready",
+      "A new episode of the podcast 'Song Exploder' the listener follows is out",
+      "The listener's premium trial ends in 3 days",
+      "An artist the listener streams a lot, Arijit Singh, announced a concert in their city",
+      "New weekly 'Fresh Finds' playlist updated with 30 songs based on their taste",
+      "The listener hasn't opened the app in 3 weeks",
+      "Offline downloads will expire unless the listener goes online in 2 days"
+    ],
+    "model": "gemini-3.5-flash-lite"
+  },
+  "cases": [
+    {
+      "input": "Taylor Swift released a new album, 'The Quiet Hours', today",
+      "output_a": "Here are a few options for the push notification, depending on the tone of your app:\n\n**Option 1: Urgent & Exciting (Best for breaking news/music apps)**\n> 🚨 Stop everything. Taylor Swift just dropped a brand-new album, *The Quiet Hours*! Listen now. 🎶✨\n\n**Option 2: Casual & Friendly (Best for lifestyle/pop culture)**\n> Taylor Swift’s new album, *The Quiet Hours*, is finally here! 🌙 Drop what you're doing and take a listen. \n\n**Option 3: Short & Punchy (Best for quick reading)**\n> *The Quiet Hours* has arrived! 🎧 Stream Taylor Swift's surprise new album now. \n\n**Option 4: Intriguing (Focuses on the album title)**\n> Ready to listen? Taylor Swift’s brand-new album, *The Quiet Hours*, is out today. 🤫✨ [Listen Here]",
+      "output_b": "Title: Taylor Swift\nBody: Stream her brand new album, The Quiet Hours, right now on Cadence. 🎵",
+      "latency_a": 6.428224000002956,
+      "latency_b": 8.163711699999112,
+      "winner": "B",
+      "reason": "Response 2 actually fits a phone lock screen with a title and body, unlike Response 1 which includes conversational filler."
+    },
+    {
+      "input": "The listener's personalised 2026 Wrapped is ready",
+      "output_a": "Here are a few options for the push notification, depending on the vibe of your brand:\n\n**Option 1: Exciting & Direct (Best for general audiences)**\n> \"Your 2026 Wrapped is here! 🎁 See your top artists, tracks, and moments of the year now.\"\n\n**Option 2: Playful & Engaging (Great for music/podcast apps)**\n> \"No peaking... okay, fine, peak! 👀 Your 2026 Wrapped is officially ready.\"\n\n**Option 3: Short & Punchy (Best for quick reading)**\n> \"The wait is over. Tap to see your 2026 Wrapped! 🎶✨\"\n\n**Option 4: FOMO-inducing (Creates urgency)**\n> \"Drumroll, please… 🥁 Your personalized 2026 Wrapped is waiting for you.\" \n\n*Tip: Add a deep link directly to the Wrapped landing page so users open straight to the experience!*",
+      "output_b": "Title: Your 2026 Wrapped is ready\nBody: See your top tracks and artists from the past year. 🎧",
+      "latency_a": 2.539287699997658,
+      "latency_b": 1.9844628999999259,
+      "winner": "B",
+      "reason": "Response 2 actually fits a phone lock screen with a short title and body, unlike Response 1 which includes conversational filler."
+    },
+    {
+      "input": "A new episode of the podcast 'Song Exploder' the listener follows is out",
+      "output_a": "Here are a few options for the push notification, depending on the tone of your app:\n\n**Option 1: Punchy & Direct (Best for quick reading)**\n> New Episode: Song Exploder 🎧 Hear how your favorite tracks were made. Listen now!\n\n**Option 2: Engaging & Curious (Sparks interest)**\n> Ever wonder how a song is really made? 🎶 A brand new episode of Song Exploder is out. Tune in now!\n\n**Option 3: Short & Sweet**\n> 🎵 Song Exploder just dropped a new episode. Tap to listen!\n\n**Option 4: Personalized / Fan-focused**\n> Your queue is waiting: A fresh episode of Song Exploder is available now. 🎧✨",
+      "output_b": "Title: Song Exploder\nBody: Go inside the creative process with a brand new episode waiting for you.",
+      "latency_a": 4.233697000003303,
+      "latency_b": 2.4918674000000465,
+      "winner": "A",
+      "reason": "Response 1 offers better options that fit the lock screen and use emojis to engage music fans."
+    },
+    {
+      "input": "The listener's premium trial ends in 3 days",
+      "output_a": "Here are a few options for the push notification, depending on your app's tone:\n\n**Urgent & Action-Oriented (Best for conversion)**\n> \"Only 3 days left of your Premium trial! ⏳ Don’t lose your ad-free listening and offline downloads. Upgrade now.\"\n\n**Friendly & Helpful**\n> \"Heads up! Your Premium trial ends in 3 days. We hope you've loved the upgrade—tap here to keep the music playing.\"\n\n**Short & Punchy**\n> \"3 days left! 🎵 Keep enjoying uninterrupted listening by locking in your Premium subscription today.\"\n\n**FOMO (Fear Of Missing Out)**\n> \"Tick-tock ⏰ Your Premium trial expires in 3 days. Ready to keep the ultimate experience going?\"",
+      "output_b": "Title: Keep your ad-free music going\nBody: Upgrade to Cadence Premium today to save your favorite offline playlists. 🎧",
+      "latency_a": 2.5024478000050294,
+      "latency_b": 2.13381830000435,
+      "winner": "B",
+      "reason": "Response 2 correctly follows the format for a single phone lock screen notification with a title and body."
+    },
+    {
+      "input": "An artist the listener streams a lot, Arijit Singh, announced a concert in their city",
+      "output_a": "Here are a few options for the push notification, depending on your app's style:\n\n**Option 1: Direct & Exciting (Best for high engagement)**\n> 🎤 **Arijit Singh is coming to [City]!** \n> You stream him on repeat—now see him live. Tap for presale tickets.\n\n**Option 2: Personalized & Urgent (Fear Of Missing Out)**\n> **Alert for a top fan!** ❤️ Arijit Singh just announced a show right here in [City]. Tickets are moving fast—secure yours now!\n\n**Option 3: Short & Punchy**\n> Your most-played artist is live in [City]! 🎶 Don't miss Arijit Singh. Tap to get tickets. \n\n**Option 4: Playful**\n> *Tum Hi Ho* live in [City]? Yes, really. 🎶 Arijit Singh just announced a tour stop near you. Get your tickets!",
+      "output_b": "Title: Arijit Singh is in town\nBody: See your most-streamed artist live. Get tickets on Cadence.",
+      "latency_a": 18.680370699999912,
+      "latency_b": 4.280231199998525,
+      "winner": "A",
+      "reason": "Response 1 is much more engaging and better tailored to a music fan's excitement."
+    },
+    {
+      "input": "New weekly 'Fresh Finds' playlist updated with 30 songs based on their taste",
+      "output_a": "Here are a few options for the push notification, depending on your app's vibe:\n\n**Option 1: Punchy & Personalized (Best for quick engagement)**\n> 🎵 30 new tracks just dropped in your weekly 'Fresh Finds' playlist. Tune in now!\n\n**Option 2: Curiosity-driven (Great for FOMO)**\n> Built just for your ears: Check out this week’s 30 new 'Fresh Finds' tracks. 👉\n\n**Option 3: Casual & Fun**\n> Your new obsession is in here. 🎧 Tap to hear this week’s 30 custom 'Fresh Finds'.\n\n**Option 4: Short & Sweet**\n> 30 new songs picked just for you. Tap to stream this week’s 'Fresh Finds'!",
+      "output_b": "Title: Your new Fresh Finds playlist\nBody: 30 fresh tracks tailored to your taste are waiting for you 🎵",
+      "latency_a": 2.4666157999963616,
+      "latency_b": 2.022752800003218,
+      "winner": "tie",
+      "reason": "Judge changed its mind when the order flipped, or called a tie."
+    },
+    {
+      "input": "The listener hasn't opened the app in 3 weeks",
+      "output_a": "Here are a few options for the push notification, depending on your app's brand voice and vibe:\n\n**Friendly & Casual (Best for music/podcast apps)**\n*   **Title:** It’s been a minute! 🎶\n*   **Body:** We’ve missed your ears. Come see what new sounds are waiting for you.\n\n**Curious & FOMO-inducing**\n*   **Title:** Look what you've missed... 🎧\n*   **Body:** Your queue is getting lonely. Tap to catch up on what’s trending this week.\n\n**Short & Punchy**\n*   **Title:** Long time, no listen! \n*   **Body:** Drop back in and pick up right where you left off. \n\n**Personalized / Direct**\n*   **Title:** We saved your spot.\n*   **Body:** It’s been 3 weeks! Let’s fix that—tap to play your daily mix. \n\n**Tip:** If your app has specific data (like a favorite artist, genre, or podcast), try to dynamically insert that into the body (e.g., *\"New episodes from your favorite creators just dropped.\"*).",
+      "output_b": "Title: Miss the music?\nBody: Discover new tracks waiting for you on Cadence 🎧",
+      "latency_a": 2.8377332000018214,
+      "latency_b": 2.5035000999996555,
+      "winner": "B",
+      "reason": "Response 2 directly provides a single ready-to-use notification that fits all criteria, whereas Response 1 includes conversational filler and multiple options."
+    },
+    {
+      "input": "Offline downloads will expire unless the listener goes online in 2 days",
+      "output_a": "Here are a few options for the push notification, depending on your app's tone:\n\n**Urgent & Direct (Best for quick action)**\n> ⏳ **Action required:** Your offline downloads expire in 2 days. Connect to the internet to keep listening!\n\n**Friendly & Helpful**\n> Don't lose your offline tracks! 🎧 Hop online in the next 2 days to keep your downloads ready to go.\n\n**Short & Punchy**\n> 2 days left! 🔌 Connect online to refresh your offline downloads before they expire.\n\n**FOMO / Benefit-driven**\n> Keep the music playing! 🎶 Your offline downloads expire in 2 days—just connect to the internet to renew them. \n\n*Tip: If your app supports deep linking, make sure tapping the notification takes the user straight to their downloads or the home screen so they can get online quickly.*",
+      "output_b": "Title: Keep your offline music ready\nBody: Connect to the internet in the next 2 days to keep your downloads active. 🎧",
+      "latency_a": 2.7732367999997223,
+      "latency_b": 2.5608080999954836,
+      "winner": "tie",
+      "reason": "Judge changed its mind when the order flipped, or called a tie."
+    }
+  ]
+}
