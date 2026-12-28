@@ -27,23 +27,30 @@ success criterion, a controlled comparison and a record of the decision.
 ## Findings from the recorded run
 
 The included run compares a minimal prompt (A) with a constrained, brand-specific prompt (B) for
-music app push notifications, across eight scenarios.
+food delivery push notifications, across eight scenarios.
 
 | Outcome | Cases |
 |---|---|
-| Prompt B preferred | 4 of 8 |
-| Prompt A preferred | 2 of 8 |
+| Prompt B preferred | 5 of 8 |
+| Prompt A preferred | 1 of 8 |
 | Inconclusive | 2 of 8 |
 
 | | Prompt A | Prompt B |
 |---|---|---|
-| Average length | 120 words | 18 words |
-| Average latency | 5.3 s | 3.3 s |
+| Average length | 122 words | 20 words |
+| Average latency | 4.6 s | 4.6 s |
 
-Case-level review showed that Prompt A often returned several alternative notifications, and the
-judge credited that variety even though the product requires a single message. The gap was in the
-rubric, not in Prompt B: adding "exactly one notification" as a criterion is the correct fix.
-Prompt B is also substantially cheaper and faster per call.
+Case-level review surfaced two rubric gaps:
+
+- Prompt A usually returned several alternative notifications, and in its one win the judge
+  credited that variety even though the product needs a single message. The rubric should state
+  "exactly one notification".
+- Prompt B added details that were not in the event: a "$5 off" offer for a lapsed customer and a
+  pound sign on a refund given without a currency. The rubric does not check faithfulness, so the
+  judge did not penalise this. A criterion such as "uses only facts from the event" is needed
+  before Prompt B ships.
+
+Prompt B is about six times shorter, so it costs less per call at the same latency.
 
 ## Methodology
 

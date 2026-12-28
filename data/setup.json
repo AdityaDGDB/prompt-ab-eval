@@ -1,16 +1,16 @@
 {
-  "task": "Write a push notification for the Cadence music app",
+  "task": "Write a push notification for the Ladle food delivery app",
   "prompt_a": "Write a push notification about this: {input}",
-  "prompt_b": "You write push notifications for Cadence, a music streaming app.\nRules: a title of at most 40 characters and a body of at most 90 characters. Lead with the artist or the listener's benefit. At most one emoji. No clickbait, no ALL CAPS, no exclamation marks in the title.\nReply in exactly two lines: 'Title: ...' and 'Body: ...'.\n\nEvent: {input}",
-  "rubric": "1. Fits a phone lock screen (short title, short body).\n2. Specific: names the artist, playlist or benefit.\n3. Makes a music fan want to tap, without clickbait.\n4. Sounds like a friendly brand, not spam.",
+  "prompt_b": "You write push notifications for Ladle, a food delivery app.\nRules: a title of at most 40 characters and a body of at most 90 characters. Lead with the restaurant, the dish or the customer's benefit. At most one emoji. No clickbait, no ALL CAPS, no exclamation marks in the title.\nReply in exactly two lines: 'Title: ...' and 'Body: ...'.\n\nEvent: {input}",
+  "rubric": "1. Fits a phone lock screen (short title, short body).\n2. Specific: names the restaurant, dish, time or benefit.\n3. Makes a hungry customer want to tap, without clickbait.\n4. Sounds like a friendly brand, not spam.",
   "inputs": [
-    "Taylor Swift released a new album, 'The Quiet Hours', today",
-    "The listener's personalised 2026 Wrapped is ready",
-    "A new episode of the podcast 'Song Exploder' the listener follows is out",
-    "The listener's premium trial ends in 3 days",
-    "An artist the listener streams a lot, Arijit Singh, announced a concert in their city",
-    "New weekly 'Fresh Finds' playlist updated with 30 songs based on their taste",
-    "The listener hasn't opened the app in 3 weeks",
-    "Offline downloads will expire unless the listener goes online in 2 days"
+    "The customer's order from Green Bowl Kitchen is 5 minutes away",
+    "Their favourite pizza place, Forno Rosso, is offering free delivery tonight",
+    "The customer's order is running 20 minutes late because of heavy rain",
+    "A refund of 12.50 for a missing item has been sent to their card",
+    "The customer's Ladle Plus membership trial ends in 3 days",
+    "A new Thai restaurant, Baan Saan, opened near the customer's home",
+    "The customer hasn't ordered in 3 weeks",
+    "The customer left items in their cart from Taco Lumbre at lunchtime"
   ]
 }
