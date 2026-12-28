@@ -80,13 +80,30 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Without an API key the application displays the recorded run. With `GEMINI_API_KEY` set (in a
-`.env` file excluded from Git, or in the sidebar), prompts, rubric and test set can be edited and a
+Without an API key the application displays the recorded run. With `GEMINI_API_KEY` set (see below),
+prompts, rubric and test set can be edited and a
 new evaluation run. Re-record the sample with `python scripts/record_sample.py`.
 
 ```bash
 python -m unittest discover tests
 ```
+
+## Deploy on Streamlit Community Cloud
+
+1. Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub and choose **Create app**.
+2. Pick this repository, branch `main` and main file `app.py`.
+3. Open **Advanced settings > Secrets** and paste your key (the format is in
+   `.streamlit/secrets.toml.example`):
+
+   ```toml
+   GEMINI_API_KEY = "your-key"
+   ```
+
+4. Deploy. Visitors never see or enter the key; the sidebar shows **AI mode** when it is set
+   and **Demo mode** when it is not. To change the key later, edit it under the app's
+   **Settings > Secrets**.
+
+Locally, put the same line in `.streamlit/secrets.toml` or a `.env` file; both are excluded from Git.
 
 ## Roadmap
 
