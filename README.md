@@ -2,6 +2,10 @@
 
 Compare two prompt variants on a fixed test set with a position-controlled LLM judge.
 
+[![Open the live app](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://prompt-ab-test.streamlit.app)
+
+**Live demo:** [prompt-ab-test.streamlit.app](https://prompt-ab-test.streamlit.app). No sign-in or API key needed.
+
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-app-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
 ![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-components-18181B?style=flat-square&logo=shadcnui&logoColor=white)
