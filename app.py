@@ -12,36 +12,37 @@ from evaluation import load, run_case, scoreboard
 ui.setup("Prompt A/B Evaluation", ":material/compare_arrows:")
 DATA = Path(__file__).parent / "data"
 setup = json.loads((DATA / "setup.json").read_text(encoding="utf-8"))
-COLORS = {"Prompt A": "#2F54EB", "Tie": "#CBD5E1", "Prompt B": "#0F766E"}
+COLORS = {"Prompt A": ui.ACCENT, "Tie": "#D4D4D8", "Prompt B": "#0EA5E9"}
 
 with st.sidebar:
-    ui.brand("Prompt A/B Evaluation", "Evidence-based prompt decisions.")
-    st.write("")
-    key = st.text_input("Gemini API key", type="password", help="Optional. Without a key, a recorded evaluation is shown.") or find_key()
-    st.markdown(ui.tag(f"Gemini · {MODEL}") if key else ui.tag("Recorded evaluation", "neutral"), unsafe_allow_html=True)
-    ui.section("Methodology")
-    st.markdown("<span class='ui-muted'>1. Both prompts respond to every test input.<br>"
-                "2. An LLM judge compares the two responses against the rubric, then again with their order reversed.<br>"
-                "3. A prompt wins a case only if both judgements agree; otherwise the case is recorded as a tie.<br><br>"
-                "Reversing the order controls for position bias, the tendency of LLM judges to favour the first response.</span>",
-                unsafe_allow_html=True)
+    ui.brand("Prompt A/B Evaluation", "Evidence-based prompt decisions")
+    ui.label("Model")
+    key = st.text_input("Gemini API key", type="password", label_visibility="collapsed",
+                        placeholder="Gemini API key (optional)",
+                        help="Without a key, a recorded evaluation is shown.") or find_key()
+    st.html(ui.tag(f"Gemini · {MODEL}", "accent") if key else ui.tag("Recorded evaluation", "secondary"))
+    ui.label("Methodology")
+    st.html("<ol class='ui-steps'><li>Both prompts respond to every test input.</li>"
+            "<li>An LLM judge compares the two responses against the rubric, then again with their order reversed.</li>"
+            "<li>A prompt wins a case only if both judgements agree; otherwise the case is a tie.</li></ol>"
+            "<div class='ui-muted' style='margin-top:.6rem'>Reversing the order controls for position bias, the "
+            "tendency of LLM judges to favour the first response.</div>")
 
 ui.header("Product toolkit", "Prompt A/B Evaluation",
           "Compare two prompt variants on a fixed test set with a position-controlled LLM judge, "
           "and review win rate, response length and latency before shipping a change.")
-st.markdown(f"**Task:** {setup['task']}")
-
-a_col, b_col = st.columns(2, gap="large")
-prompt_a = a_col.text_area("Prompt A", setup["prompt_a"], height=190, help="Use {input} where the test input is inserted.")
-prompt_b = b_col.text_area("Prompt B", setup["prompt_b"], height=190)
-rubric = st.text_area("Evaluation rubric", setup["rubric"], height=110)
-with st.expander(f"Test set ({len(setup['inputs'])} inputs)"):
-    inputs = st.data_editor(pd.DataFrame({"input": setup["inputs"]}), num_rows="dynamic", width="stretch", hide_index=True,
-                            column_config={"input": st.column_config.TextColumn("Input", width="large")})["input"].dropna().tolist()
-
-run = st.button(f"Run evaluation ({len(inputs)} inputs)", type="primary", icon=":material/play_arrow:", disabled=not (key and inputs))
-if not key:
-    st.caption("Add an API key to run a new evaluation. The results below are from a recorded run of the prompts shown.")
+with st.container(border=True):
+    st.html(f"<div style='font-size:.875rem'><b>Task</b> <span class='ui-muted'>{setup['task']}</span></div>")
+    a_col, b_col = st.columns(2, gap="medium")
+    prompt_a = a_col.text_area("Prompt A", setup["prompt_a"], height=190, help="Use {input} where the test input is inserted.")
+    prompt_b = b_col.text_area("Prompt B", setup["prompt_b"], height=190)
+    rubric = st.text_area("Evaluation rubric", setup["rubric"], height=110)
+    with st.expander(f"Test set ({len(setup['inputs'])} inputs)"):
+        inputs = st.data_editor(pd.DataFrame({"input": setup["inputs"]}), num_rows="dynamic", width="stretch", hide_index=True,
+                                column_config={"input": st.column_config.TextColumn("Input", width="large")})["input"].dropna().tolist()
+    run = st.button(f"Run evaluation ({len(inputs)} inputs)", type="primary", icon=":material/play_arrow:", disabled=not (key and inputs))
+    if not key:
+        st.caption("Add an API key to run a new evaluation. The results below are from a recorded run of the prompts shown.")
 
 if run:
     cases, bar = [], st.progress(0.0, "Running evaluation...")
@@ -58,29 +59,27 @@ if "cases" not in st.session_state:
 
 cases = st.session_state.cases
 board = scoreboard(cases)
-ui.section("Results" + (" · recorded run" if st.session_state.recorded else ""))
+ui.section("Results", "Recorded run" if st.session_state.recorded else "Your run")
 
 n = board["cases"]
 champ = {"A": "Prompt A", "B": "Prompt B", "tie": "No clear winner"}[board["champion"]]
-cols = st.columns(4)
-for col, label, value, note in [
-    (cols[0], "Preferred variant", champ, f"{n} test inputs"),
-    (cols[1], "Prompt A win rate", f"{board['win_rate']['A']:.0%}", f"{board['avg_words']['A']:.0f} words avg · {board['avg_latency']['A']:.1f}s"),
-    (cols[2], "Prompt B win rate", f"{board['win_rate']['B']:.0%}", f"{board['avg_words']['B']:.0f} words avg · {board['avg_latency']['B']:.1f}s"),
-    (cols[3], "Inconclusive", f"{board['win_rate']['tie']:.0%}", "judgements disagreed"),
-]:
-    with col, st.container(border=True):
-        st.metric(label, value)
-        st.caption(note)
+ui.metrics([
+    ("Preferred variant", champ, f"{n} test inputs"),
+    ("Prompt A win rate", f"{board['win_rate']['A']:.0%}", f"{board['avg_words']['A']:.0f} words avg · {board['avg_latency']['A']:.1f}s"),
+    ("Prompt B win rate", f"{board['win_rate']['B']:.0%}", f"{board['avg_words']['B']:.0f} words avg · {board['avg_latency']['B']:.1f}s"),
+    ("Inconclusive", f"{board['win_rate']['tie']:.0%}", "Judgements disagreed"),
+], key="kpi")
 
 segments = [("Prompt A", board["win_rate"]["A"]), ("Tie", board["win_rate"]["tie"]), ("Prompt B", board["win_rate"]["B"])]
 bar = "".join(f'<div style="width:{share:.1%};background:{COLORS[name]}" title="{name}: {share:.0%}"></div>' for name, share in segments if share)
 legend = " ".join(f'<span style="margin-right:18px"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;'
                   f'background:{COLORS[name]};margin-right:6px"></span>{name} {share:.0%}</span>' for name, share in segments)
-st.markdown(f'<div style="display:flex;height:14px;border-radius:7px;overflow:hidden;margin:8px 0 10px">{bar}</div>'
-            f'<div class="ui-muted">{legend}</div>', unsafe_allow_html=True)
+with st.container(border=True):
+    st.html(f'<div style="font-weight:600;font-size:.9rem;margin-bottom:8px">Outcome by test input</div>'
+            f'<div style="display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px;margin-bottom:10px">{bar}</div>'
+            f'<div class="ui-muted" style="font-size:.8rem">{legend}</div>')
 
-ui.section("Case detail")
+ui.section("Case detail", "Each case is judged twice, in both orders")
 LABEL = {"A": "Prompt A", "B": "Prompt B", "tie": "Tie"}
 for c in cases:
     with st.expander(f"{LABEL[c.winner]}  ·  {c.input}"):

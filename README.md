@@ -4,6 +4,7 @@ Compare two prompt variants on a fixed test set with a position-controlled LLM j
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-app-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-components-18181B?style=flat-square&logo=shadcnui&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Gemini-API-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
 ![Evaluation](https://img.shields.io/badge/method-LLM--as--judge-2F54EB?style=flat-square)
 ![Tests](https://img.shields.io/badge/tests-4%20passing-2EA44F?style=flat-square)
